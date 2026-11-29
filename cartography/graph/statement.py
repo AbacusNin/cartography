@@ -433,6 +433,8 @@ class GraphStatement:
             The job short name is automatically extracted from the filename (without extension)
             using the get_job_shortname() utility function. The sequence number defaults to None.
         """
+        if ".." in str(file_path):
+            raise Exception("Invalid file path")
         with open(file_path) as json_file:
             data = json.load(json_file)
 

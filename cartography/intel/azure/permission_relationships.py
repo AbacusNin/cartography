@@ -299,6 +299,8 @@ def parse_permission_relationships_file(file_path: str) -> list[dict[str, Any]]:
     try:
         if not os.path.isabs(file_path):
             file_path = os.path.join(os.getcwd(), file_path)
+        if ".." in file_path:
+            raise Exception("Invalid file path")
         with open(file_path) as f:
             relationship_mapping = yaml.load(f, Loader=yaml.FullLoader)
         return relationship_mapping or []
