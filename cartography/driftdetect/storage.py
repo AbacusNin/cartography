@@ -25,6 +25,8 @@ class FileSystem:
         :param file_path: Filepath to be written to.
         :return:
         """
+        if ".." in file_path:
+            raise Exception("Invalid file path")
         with open(file_path, "w") as json_file:
             json.dump(data, json_file, sort_keys=True, indent=4)
             json_file.write("\n")

@@ -479,6 +479,8 @@ class GraphJob:
             json.JSONDecodeError: If the file contains invalid JSON.
             KeyError: If the JSON file doesn't contain required fields ('name', 'statements').
         """
+        if ".." in str(file_path):
+            raise Exception("Invalid file path")
         with open(file_path, encoding="utf-8") as j_file:
             data: Dict = json.load(j_file)
 

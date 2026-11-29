@@ -726,18 +726,21 @@ def get_resource_ids(
 
 
 def parse_permission_relationships_file(file_path: str) -> list[dict[str, Any]]:
+    base_real = os.path.realpath(os.getcwd())
+    if os.path.isabs(file_path):
+        target_real = os.path.realpath(file_path)
+    else:
+        target_real = os.path.realpath(os.path.join(os.getcwd(), file_path))
+    if os.path.commonpath([base_real, target_real]) != base_real:
+        raise Exception("Invalid file path")
     try:
-        if os.path.isabs(file_path):
-            resolved_file_path = file_path
-        else:
-            resolved_file_path = os.path.join(os.getcwd(), file_path)
-        with open(resolved_file_path) as f:
+        with open(target_real) as f:
             relationship_mapping = yaml.load(f, Loader=yaml.FullLoader)
         return relationship_mapping or []
     except FileNotFoundError:
         logger.warning(
             f"GCP permission relationships file not found. Original filename passed to sync: '{file_path}', "
-            f"resolved full path: '{resolved_file_path}'. Skipping sync stage {__name__}. "
+            f"resolved full path: '{target_real}'. Skipping sync stage {__name__}. "
             f"If you want to run this sync, please explicitly set a value for --gcp-permission-relationships-file in the "
             f"command line interface."
         )

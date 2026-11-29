@@ -672,6 +672,8 @@ def sync_single_image_from_file(
 ) -> None:
     """Read a Trivy JSON file from disk and sync to Neo4j."""
     logger.debug(f"Reading scan results from file: {file_path}")
+    if ".." in file_path:
+        raise Exception("Invalid file path")
     with open(file_path, encoding="utf-8") as f:
         trivy_data = json.load(f)
 
